@@ -15,3 +15,7 @@ Sitio de presentación de Rem, un proyecto de asistente personal en desarrollo.
 
 ## Nota de contenido
 La web distingue entre capacidades en desarrollo y objetivos del proyecto. No anuncia descargas ni funciones como terminadas si todavía no han sido verificadas.
+
+
+## Estado del sitio
+El flujo de GitHub Actions para GitHub Pages está preparado y se ejecutará con los siguientes cambios en `main` o manualmente desde la pestaña Actions.
