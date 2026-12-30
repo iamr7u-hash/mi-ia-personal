@@ -424,9 +424,70 @@ button:active,.button:active,.nav-cta:active{transform:translateY(1px) scale(.98
 }
 @media(max-width:390px){.hero-art,.waifu-stage{height:390px}.art-tag.right{top:3%}.art-tag.left{bottom:5%}}
 @media(prefers-reduced-motion:reduce){.waifu-stage:before,.waifu-hair-back,.waifu-front-hair,.waifu-stars .spark{animation:none!important}}
+
+/* Site-wide finishing pass — excludes the character section and its artwork. */
+html{scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:12px 16px;border:1px solid rgba(139,243,255,.5);border-radius:12px;background:#101a2b;color:#f4f7ff;font-weight:700;transform:translateY(-160%);transition:transform .2s ease}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,summary,[role="button"],[role="tab"]):focus-visible{outline:2px solid #8bf3ff;outline-offset:4px}
+.section{scroll-margin-top:96px}
+.section-head{max-width:850px}
+.section-head>p:not(.eyebrow){max-width:68ch;line-height:1.75}
+.intro-copy p,.map-detail p,.panel>p,.card p,.phase p,.faq details p{line-height:1.75}
+.strip{flex-wrap:wrap;row-gap:14px}
+.tabs{scrollbar-width:thin;overscroll-behavior-x:contain}
+.tabs button{flex:0 0 auto;min-height:44px}
+.panel,.tile,.map-card,.map-detail{min-width:0}
+.panel-tiles{align-items:stretch}
+.tile span{line-height:1.45}
+.map-layout{align-items:stretch}
+.map-detail{display:flex;flex-direction:column;justify-content:center}
+.faq details{transition:border-color .2s ease,background .2s ease}
+.faq details[open]{border-color:rgba(139,243,255,.34);background:rgba(139,243,255,.035)}
+.faq summary{min-height:54px;display:flex;align-items:center;gap:16px;cursor:pointer;line-height:1.5}
+.faq details p{max-width:72ch}
+.footer{row-gap:16px}
+.footer a,.source-credit a{text-underline-offset:3px}
+@media(max-width:700px){
+ .section{padding-block:clamp(54px,10vw,82px)}
+ .section-head{margin-bottom:26px}
+ .strip{justify-content:flex-start;gap:12px 20px}
+ .experience{gap:18px}
+ .tabs{display:flex;overflow-x:auto;padding:4px 3px 12px;scroll-snap-type:x proximity}
+ .tabs button{scroll-snap-align:start}
+ .panel{padding:clamp(20px,5vw,28px)}
+ .panel-tiles{grid-template-columns:1fr}
+ .tile{min-height:64px}
+ .map-layout{grid-template-columns:1fr}
+ .map-card{overflow:hidden}
+ .map-card svg{max-width:100%;height:auto}
+ .map-detail{padding:24px}
+ .cards{grid-template-columns:1fr}
+ .roadmap{gap:14px}
+ .phase{padding:22px}
+ .faq details{padding-inline:18px}
+ .closing{padding:clamp(26px,7vw,42px)}
+ .footer{display:grid;grid-template-columns:1fr;gap:12px}
+}
+@media(min-width:701px) and (max-width:980px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .map-layout{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .skip-link,.faq details{transition:none}
+}
+@media print{
+ .skip-link,#scroll-progress,nav,.hero-actions,.tabs,.motion-button{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .section,.card,.phase,.panel,.map-card,.map-detail,.closing{break-inside:avoid;box-shadow:none!important}
+ .muted,.eyebrow,.foot-note{color:#444!important}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 <div class="topline" aria-hidden="true"><span id="scroll-progress"></span></div>
 <header><nav class="wrap" aria-label="Navegación principal">
 <a class="brand" href="#inicio" aria-label="Rem, inicio">
@@ -436,7 +497,7 @@ button:active,.button:active,.nav-cta:active{transform:translateY(1px) scale(.98
 <a class="nav-cta" href="#vision">Explorar Rem <span aria-hidden="true">↗</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menú</button>
 </nav></header>
-<main>
+<main id="contenido">
 <section class="hero wrap" id="inicio">
 <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
 <div class="reveal"><span class="status"><i></i> PROYECTO EN DESARROLLO</span><p class="eyebrow" style="margin-top:27px">INTELIGENCIA PERSONAL / NUEVA GENERACIÓN</p><h1>La tecnología,<br><span class="gradient">con identidad.</span></h1><p class="hero-copy">Rem es una inteligencia personal en desarrollo, con una identidad visual propia y una waifu original creada especialmente para este proyecto. Conversación, memoria e integración con Android forman parte de la misma visión.</p><div class="hero-actions"><a class="button primary" href="#vision">Conoce la visión <span aria-hidden="true">↗</span></a><a class="button" href="#experiencia">Explorar el proyecto</a></div><div class="micro">UNA IDEA QUE SE CONSTRUYE CON PROPÓSITO Y TRANSPARENCIA</div></div>
