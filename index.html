@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:30;background:#070910e8;border-bottom:1px s
 .section{padding:100px 0;border-top:1px solid #ffffff0c}.section-head{max-width:720px;margin-bottom:38px}.section h2{font-size:clamp(34px,4.7vw,57px);letter-spacing:-.065em;line-height:1.05;margin:13px 0 17px}.muted{color:var(--muted)}.intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:75px;align-items:start}.intro-copy{font-size:18px;line-height:1.9;color:#afbed5}.intro-copy strong{color:#f5f9ff}
 .experience{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:stretch}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.tabs button{background:#0b1221;border:1px solid var(--line);border-radius:4px;padding:10px 13px;color:#aab8d0;font-size:11px}.tabs button[aria-selected=true]{background:#70eaff12;border-color:#70eaff72;color:#dffaff}.panel{min-height:310px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#111d32,#0b1020);padding:24px;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;width:250px;height:250px;right:-100px;top:-130px;border-radius:50%;background:#69dfff13;filter:blur(12px)}.panel-top{position:relative;display:flex;justify-content:space-between;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line);font:9px ui-monospace,monospace;letter-spacing:.12em;color:#92a8c8}.panel-top span:last-child{color:var(--cyan)}.panel h3{font-size:25px;letter-spacing:-.04em;margin:27px 0 8px;position:relative}.panel p{color:var(--muted);font-size:13px;max-width:490px;position:relative}.panel-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px;position:relative}.tile{border:1px solid #ffffff18;background:#ffffff05;border-radius:5px;padding:13px;min-height:73px}.tile b{display:block;color:var(--cyan);font:10px ui-monospace,monospace;margin-bottom:8px}.tile span{font-size:10px;color:#c1cce0}
 .map-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}.map-card{position:relative;min-height:390px;padding:20px;border:1px solid var(--line);border-radius:9px;background-color:#0b1120;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px;overflow:hidden}.map-card svg{width:100%;height:345px;overflow:visible}.map-lines{fill:none;stroke:#6389cf55;stroke-width:1.5;stroke-dasharray:4 5}.map-node{cursor:pointer}.map-node circle{fill:#111d33;stroke:#77dcf5;stroke-width:1.5;transition:fill .2s,stroke-width .2s}.map-node text{fill:#dbe9ff;font:11px system-ui;text-anchor:middle;pointer-events:none}.map-node.active circle{fill:#24517a;stroke:#9bf1ff;stroke-width:3}.map-node .dot{fill:var(--violet);stroke:none}.map-hint{font:9px ui-monospace,monospace;letter-spacing:.12em;color:#8396b6}.map-detail{border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#101a2c,#0b1020);padding:25px;display:flex;flex-direction:column;justify-content:center}.map-detail .micro-label{font-size:9px}.map-detail h3{font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:13px 0}.map-detail p{color:var(--muted);font-size:13px}.map-detail small{color:#8093b0;font:9px/1.7 ui-monospace,monospace;margin-top:18px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{min-height:210px;padding:21px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#111a2b,#0a1020);transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:#70eaff6a}.card-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #70eaff35;background:#70eaff0c;color:var(--cyan);font-size:18px;border-radius:6px}.card h3{font-size:16px;margin:17px 0 7px}.card p{font-size:12px;color:var(--muted);margin:0}.state{display:inline-block;margin-top:16px;border:1px solid #ffffff22;padding:4px 8px;border-radius:3px;color:#aebed5;font:8px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;perspective:1100px}.card{position:relative;isolation:isolate;overflow:hidden;min-height:210px;padding:21px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#111a2b,#0a1020);transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out,border-color .25s,box-shadow .25s}.card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--glow-x,50%) var(--glow-y,35%),#76eaff20,transparent 56%);opacity:0;transition:opacity .25s}.card.is-tilting{border-color:#70eaff72;box-shadow:0 18px 44px #0005}.card.is-tilting:before{opacity:1}.card>*{position:relative;transform:translateZ(16px)}.card-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #70eaff35;background:#70eaff0c;color:var(--cyan);font-size:18px;border-radius:6px}.card h3{font-size:16px;margin:17px 0 7px}.card p{font-size:12px;color:var(--muted);margin:0}.state{display:inline-block;margin-top:16px;border:1px solid #ffffff22;padding:4px 8px;border-radius:3px;color:#aebed5;font:8px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
 .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.principle{padding:20px 0;border-top:1px solid #70eaff55}.principle .num{font:9px ui-monospace,monospace;color:var(--cyan);letter-spacing:.13em}.principle h3{font-size:19px;margin:12px 0 7px}.principle p{font-size:13px;color:var(--muted);margin:0}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.phase{border:1px solid var(--line);border-radius:7px;padding:22px;background:#0d1425}.phase small{color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.phase h3{margin:13px 0 8px}.phase p{font-size:12px;color:var(--muted);margin:0}
 .faq{max-width:850px}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{cursor:pointer;list-style:none;font-weight:650;display:flex;justify-content:space-between;gap:18px}.faq summary:after{content:"＋";color:var(--cyan)}.faq details[open] summary:after{content:"−"}.faq p{font-size:13px;color:var(--muted);max-width:720px}
 .closing{margin:0 auto 85px;padding:68px 28px;text-align:center;border:1px solid #70eaff36;border-radius:10px;background:radial-gradient(ellipse at 50% 0,#315d9e32,transparent 65%),linear-gradient(145deg,#101a30,#0b1020)}.closing h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.06em;margin:12px 0}.closing p{color:var(--muted);max-width:540px;margin:0 auto 24px}.footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#8393ad;font:10px ui-monospace,monospace}.footer-brand{display:flex;align-items:center;gap:9px;color:#e2efff;font:800 11px system-ui;letter-spacing:.12em}.footer-brand svg{width:25px}.foot-note{max-width:450px;text-align:right;line-height:1.7}
@@ -39,6 +39,9 @@ header{position:sticky;top:0;z-index:30;background:#070910e8;border-bottom:1px s
 @media(max-width:650px){.wrap{width:calc(100% - 34px)}nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:15px 22px 20px;background:#080d1bf7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px}.navlinks.open{display:flex}.navlinks a{padding:9px}.nav-cta{display:none}.hero{padding:55px 0 48px}.hero h1{font-size:clamp(50px,13vw,70px)}.hero-copy{font-size:15px}.hero-art{min-height:390px;transform:scale(.88);margin-inline:-20px}.waifu-stage{height:405px;width:min(100%,360px);transition:none}.core{transform:scale(.82)}.ring{width:290px}.ring.r2{width:345px}.ring.r3{width:235px}.art-tag{font-size:8px}.art-tag.left{left:0;bottom:75px}.art-tag.right{right:0;bottom:20px}.strip{grid-template-columns:1fr 1fr;gap:15px;padding:18px 0}.section{padding:72px 0}.intro-grid{grid-template-columns:1fr;gap:12px}.character-intro{grid-template-columns:1fr;gap:12px}.character-card{padding:19px;gap:16px}.character-mark{flex-basis:64px;height:64px;font-size:32px}.mood-controls{gap:6px}.mood-button{padding:7px 9px}.intro-copy{font-size:16px}.section-head{margin-bottom:28px}.panel{padding:18px;min-height:285px}.panel h3{font-size:22px}.panel-tiles{gap:6px}.tile{padding:10px 8px}.tile span{font-size:9px}.map-card{min-height:285px;padding:10px}.map-card svg{height:260px}.map-node text{font-size:10px}.map-detail{padding:21px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:16px;min-height:205px}.card h3{font-size:14px}.card p{font-size:11px}.principles,.roadmap{grid-template-columns:1fr;gap:13px}.closing{padding:53px 18px;margin-bottom:60px}.footer{align-items:flex-start;flex-direction:column}.foot-note{text-align:left}}
 @media(max-width:390px){.cards{grid-template-columns:1fr}.card{min-height:unset}.hero-art{transform:scale(.78);margin-inline:-40px}.waifu-stage{height:360px;width:min(100%,330px);transform:none}.hero-actions .button{width:100%}.panel-tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+.source-credit{max-width:1120px;margin:0 auto 12px;padding:0 22px;color:#71839f;font-size:10px;text-align:center}.source-credit a{color:#8edff5;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.cards .card{will-change:auto;transition:border-color .2s,box-shadow .2s}.cards .card>*{transform:none}}
 </style>
 </head>
 <body>
@@ -156,7 +159,8 @@ header{position:sticky;top:0;z-index:30;background:#070910e8;border-bottom:1px s
 <section class="section" id="preguntas"><div class="wrap faq"><div class="section-head reveal"><p class="eyebrow">07 / PREGUNTAS</p><h2>Lo que conviene saber.</h2></div><details><summary>¿Rem ya está disponible para descargar?</summary><p>Esta página presenta el proyecto. No anuncia una APK pública ni incluye una descarga oficial.</p></details><details><summary>¿Rem funciona completamente sin internet?</summary><p>La prioridad local es una meta de arquitectura. La posibilidad de funcionar sin conexión dependerá de cada módulo y de su implementación final.</p></details><details><summary>¿Rem puede acceder a funciones del teléfono?</summary><p>Las integraciones previstas estarán sujetas a los permisos de Android, a las capacidades disponibles y a la autorización de la persona usuaria.</p></details><details><summary>¿Esta página muestra el estado final del proyecto?</summary><p>No. Es una presentación de la visión y dirección de Rem. El diseño y las funciones pueden evolucionar conforme avance el desarrollo.</p></details></div></section>
 <div class="wrap"><section class="closing reveal"><p class="eyebrow">REM — MI IA PERSONAL</p><h2>El futuro se construye <span class="gradient">paso a paso.</span></h2><p>Una identidad propia. Una visión clara. Tecnología creada con intención.</p><a class="button primary" href="#inicio">Volver al inicio ↑</a></section></div>
 </main>
-<footer class="wrap footer"><div class="footer-brand"><span>◈</span> REM — MI IA PERSONAL</div><div class="foot-note">Proyecto independiente en desarrollo. Las funciones descritas representan objetivos y áreas de trabajo, no una garantía de disponibilidad.</div><div>© 2026 Rem</div></footer>
+<footer class="wrap footer"><div class="footer-brand"><span>◈</span> REM — MI IA PERSONAL</div><div class="foot-note">Proyecto independiente en desarrollo. Las funciones descritas representan objetivos y áreas de trabajo, no una garantía de disponibilidad.</div><div>© 2026 Rem</div><p class="source-credit">Efecto 3D adaptado de <a href="https://github.com/rafigoldo21-lgtm/ymd-free-effects" target="_blank" rel="noopener noreferrer">Your Motion Designer</a> · MIT License · Copyright (c) 2026 Your Motion Designer.</p>
+</footer>
 <script>
 const menu=document.getElementById('menu');
 const links=document.getElementById('navlinks');
@@ -297,6 +301,57 @@ function setWaifuMood(mood){
 }
 moodButtons.forEach(button=>button.addEventListener('click',()=>setWaifuMood(button.dataset.waifuMood)));
 setWaifuMood('calm');
+
+
+/* MIT-licensed 3D tilt-card adaptation for Rem feature cards.
+   Inspired by rafigoldo21-lgtm/ymd-free-effects. */
+const tiltCards=[...document.querySelectorAll('.cards .card')];
+const canTilt=!prefersQuiet&&window.matchMedia('(pointer:fine)').matches;
+if(canTilt&&tiltCards.length){
+ const tiltState=tiltCards.map(card=>({card,tx:.5,ty:.5,x:.5,y:.5,active:false,visible:false}));
+ let tiltFrame=0;
+ tiltState.forEach(state=>{
+  const card=state.card;
+  card.addEventListener('pointermove',event=>{
+   const r=card.getBoundingClientRect();
+   state.tx=Math.max(0,Math.min(1,(event.clientX-r.left)/r.width));
+   state.ty=Math.max(0,Math.min(1,(event.clientY-r.top)/r.height));
+   state.active=true;card.classList.add('is-tilting');
+   if(!tiltFrame)tiltFrame=requestAnimationFrame(paintTiltCards);
+  });
+  card.addEventListener('pointerleave',()=>{
+   state.active=false;card.classList.remove('is-tilting');
+   if(!tiltFrame)tiltFrame=requestAnimationFrame(paintTiltCards);
+  });
+ });
+ if('IntersectionObserver'in window){
+  const tiltObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    const state=tiltState.find(s=>s.card===entry.target);
+    if(state)state.visible=entry.isIntersecting;
+   });
+  },{threshold:.02});
+  tiltState.forEach(state=>tiltObserver.observe(state.card));
+ }else tiltState.forEach(state=>state.visible=true);
+ function paintTiltCards(){
+  tiltFrame=0;
+  tiltState.forEach(state=>{
+   if(!state.visible)return;
+   const card=state.card;
+   const targetX=state.active?state.tx:.5,targetY=state.active?state.ty:.5;
+   state.x+=(targetX-state.x)*.18;state.y+=(targetY-state.y)*.18;
+   card.style.transform='perspective(850px) rotateX('+((.5-state.y)*8).toFixed(2)+'deg) rotateY('+((state.x-.5)*10).toFixed(2)+'deg) translateY('+(state.active?-2:0)+'px)';
+   card.style.setProperty('--glow-x',(state.x*100).toFixed(1)+'%');
+   card.style.setProperty('--glow-y',(state.y*100).toFixed(1)+'%');
+   if(!state.active&&(Math.abs(state.x-.5)+Math.abs(state.y-.5)>.01)){
+    if(!tiltFrame)tiltFrame=requestAnimationFrame(paintTiltCards);
+   }else if(!state.active){card.style.transform='';}
+  });
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&tiltFrame){cancelAnimationFrame(tiltFrame);tiltFrame=0;}
+ });
+}
 
 </script>
 </body>
