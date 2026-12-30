@@ -775,6 +775,110 @@ header{
  .back-to-top{transition:opacity .01ms,visibility .01ms}
  .back-to-top.is-visible{transform:none}
 }
+
+/* REM 2026 — editorial product redesign. Character section and artwork intentionally excluded. */
+header{background:rgba(7,10,18,.88);border-bottom:1px solid rgba(159,190,220,.13);backdrop-filter:blur(22px)}
+header nav{height:82px}
+.brand{letter-spacing:.16em}
+.navlinks{gap:clamp(14px,2.1vw,30px);font-size:12px}
+.navlinks a{position:relative;padding:9px 0}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:linear-gradient(90deg,#83e8df,#8baeff);transition:right .25s ease}
+.navlinks a:hover:after,.navlinks a[aria-current="location"]:after{right:0}
+.nav-cta,.button{border-radius:999px;padding:13px 20px}
+.button.primary{background:linear-gradient(110deg,#327e88,#476eb2);border-color:#9dece566;box-shadow:0 12px 34px #225d7533}
+#inicio.hero{min-height:650px;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(24px,4vw,66px);padding-top:86px;padding-bottom:82px}
+#inicio .status{border-radius:999px;padding:9px 14px;letter-spacing:.16em}
+#inicio .eyebrow{letter-spacing:.2em}
+#inicio h1{font-size:clamp(58px,7.1vw,88px);line-height:.99;letter-spacing:-.065em;font-weight:780}
+#inicio .hero-copy{max-width:510px;font-size:clamp(16px,1.4vw,18px);line-height:1.85;color:#b4c2d5}
+#inicio .micro{font-size:9px;letter-spacing:.12em}
+.strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:25px 0;border-color:rgba(159,190,220,.16)}
+.strip span{font-size:9px;letter-spacing:.12em}
+.strip b{font-size:21px;color:#a8eee3}
+.section:not(#personaje){padding:clamp(76px,8vw,112px) 0;border-top-color:rgba(159,190,220,.12)}
+.section:not(#personaje) .section-head{max-width:760px;margin-bottom:44px}
+.section:not(#personaje) .section-head .eyebrow{letter-spacing:.2em}
+.section:not(#personaje) h2{font-size:clamp(36px,4.7vw,59px);line-height:1.06;letter-spacing:-.055em;font-weight:760;max-width:780px}
+#vision .intro-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,7vw,100px)}
+#vision .intro-copy{font-size:17px;line-height:1.9;color:#b6c4d7}
+#experiencia .experience{grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:clamp(22px,4vw,48px)}
+#experiencia .tabs{gap:9px}
+#experiencia .tabs button{border-radius:999px;padding:11px 16px;font-size:12px;transition:background .2s,border-color .2s,color .2s}
+#experiencia .panel{min-height:330px;border-radius:20px;padding:clamp(24px,3vw,36px);background:linear-gradient(145deg,rgba(22,42,61,.96),rgba(10,17,31,.98));border-color:rgba(139,204,216,.2);box-shadow:0 24px 70px #0003}
+#experiencia .panel h3{font-size:clamp(24px,2.4vw,31px);letter-spacing:-.04em}
+#experiencia .panel p{font-size:14px;line-height:1.8}
+#experiencia .tile{border-radius:12px;background:rgba(130,185,197,.07);border-color:rgba(151,203,210,.13);padding:16px}
+#sistema .map-layout{grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:18px}
+#sistema .map-card,#sistema .map-detail{border-radius:20px;border-color:rgba(139,204,216,.18);background-color:#0b1420}
+#sistema .map-card{padding:clamp(16px,2.5vw,28px);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+#sistema .map-detail{padding:clamp(24px,3vw,36px);background:linear-gradient(145deg,#14283a,#0c1523)}
+#sistema .map-detail h3{font-size:clamp(23px,2.4vw,30px)}
+#sistema .map-detail p{font-size:14px;line-height:1.8}
+#desarrollo .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#desarrollo .card{min-height:230px;border-radius:17px;padding:24px;background:linear-gradient(150deg,#142438,#0c1422);border-color:rgba(143,194,210,.16);box-shadow:0 16px 38px #0002}
+#desarrollo .card h3{font-size:18px;letter-spacing:-.025em}
+#desarrollo .card p{font-size:13px;line-height:1.75}
+#desarrollo .roadmap{gap:16px}
+#desarrollo .phase{position:relative;min-height:190px;border-radius:17px;padding:26px;background:linear-gradient(145deg,#142438,#0b1421);border-color:rgba(143,194,210,.16)}
+#desarrollo .phase h3{font-size:21px;letter-spacing:-.035em}
+#desarrollo .phase p{font-size:13px;line-height:1.75}
+#preguntas .faq{max-width:900px}
+#preguntas .faq details{margin:10px 0;padding:0;border:1px solid rgba(143,194,210,.15);border-radius:14px;background:linear-gradient(110deg,rgba(19,35,51,.86),rgba(11,19,31,.86));overflow:hidden}
+#preguntas .faq summary{padding:19px 22px;font-size:15px;align-items:center}
+#preguntas .faq p{padding:0 22px 20px;margin:0;line-height:1.8;font-size:13px}
+#preguntas .faq details[open]{border-color:rgba(126,221,216,.38);box-shadow:0 12px 30px #0002}
+.closing{border-radius:24px;padding:clamp(42px,7vw,78px) 24px;margin-bottom:82px;background:radial-gradient(ellipse at 50% 0,rgba(67,137,151,.24),transparent 62%),linear-gradient(145deg,#14273a,#0b1422);border-color:rgba(132,215,210,.24);box-shadow:0 25px 75px #0003}
+.closing h2{font-weight:760}
+.footer{border-top-color:rgba(159,190,220,.15);padding-top:30px;padding-bottom:42px}
+.back-to-top{border-radius:50%;background:rgba(14,32,43,.92);border-color:rgba(133,226,216,.4);box-shadow:0 10px 30px #0005}
+@media(max-width:900px){
+ #desarrollo .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #inicio.hero{gap:18px}
+ #experiencia .experience{grid-template-columns:1fr}
+ #sistema .map-layout{grid-template-columns:1fr}
+ #sistema .map-detail{min-height:220px}
+}
+@media(max-width:650px){
+ header nav{height:68px}
+ .navlinks{top:68px;border-radius:0 0 18px 18px;padding:16px 22px 22px;box-shadow:0 18px 30px #0005}
+ .navlinks a{padding:12px 8px;border-bottom:1px solid rgba(159,190,220,.1)}
+ .navlinks a:after{display:none}
+ #inicio.hero{min-height:0;grid-template-columns:1fr;padding:56px 0 42px;gap:0}
+ #inicio .reveal:first-of-type{max-width:620px}
+ #inicio h1{font-size:clamp(49px,12.7vw,68px);line-height:1.02;margin:21px 0}
+ #inicio .hero-copy{font-size:15px;line-height:1.8}
+ #inicio .hero-actions{gap:10px}
+ #inicio .button{min-height:47px;padding:12px 16px;font-size:11px}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px;padding:20px 0}
+ .strip span{font-size:8px;letter-spacing:.08em;gap:8px}
+ .strip b{font-size:18px}
+ .section:not(#personaje){padding:70px 0}
+ .section:not(#personaje) .section-head{margin-bottom:28px}
+ .section:not(#personaje) h2{font-size:clamp(34px,9vw,44px);line-height:1.08}
+ #vision .intro-grid{grid-template-columns:1fr;gap:14px}
+ #vision .intro-copy{font-size:15px;line-height:1.85}
+ #experiencia .panel{min-height:0;padding:22px;border-radius:17px}
+ #experiencia .panel h3{font-size:24px;margin-top:22px}
+ #experiencia .panel-tiles{grid-template-columns:1fr;gap:9px}
+ #experiencia .tile{display:flex;align-items:center;gap:14px;min-height:58px}
+ #experiencia .tile b{margin:0;min-width:25px}
+ #sistema .map-card{min-height:0;padding:12px;border-radius:16px}
+ #sistema .map-card svg{height:auto;min-height:230px}
+ #sistema .map-detail{min-height:0;padding:22px;border-radius:16px}
+ #desarrollo .cards{grid-template-columns:1fr;gap:11px}
+ #desarrollo .card{min-height:0;padding:21px;border-radius:15px}
+ #desarrollo .roadmap{grid-template-columns:1fr;gap:11px}
+ #desarrollo .phase{min-height:0;padding:22px;border-radius:15px}
+ #preguntas .faq details{border-radius:12px}
+ #preguntas .faq summary{padding:17px;font-size:14px}
+ #preguntas .faq p{padding:0 17px 18px;font-size:13px}
+ .closing{margin-bottom:55px;border-radius:18px;padding:43px 20px}
+ .footer{display:grid;grid-template-columns:1fr;gap:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #inicio .button,#experiencia .tabs button{transition:none}
+}
+
 </style>
 </head>
 <body>
