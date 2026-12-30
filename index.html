@@ -353,6 +353,49 @@ nav{height:78px;position:sticky;top:0;z-index:55;background:#070b16d9;border-bot
  .principle{padding:21px}.phase{min-height:unset}
 }
 
+
+
+/* REM FINISHING PASS — accessibility, tactile feedback and narrow-screen polish */
+:root{scroll-padding-top:88px}
+:focus-visible{outline:2px solid #8cefff!important;outline-offset:4px;border-radius:8px}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:active,.button:active,.nav-cta:active{transform:translateY(1px) scale(.985)}
+.navlinks a{position:relative;text-decoration:none}
+.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.navlinks a:hover:after,.navlinks a[aria-current="location"]:after{transform:scaleX(1)}
+.hero h1,.section-head h2,.panel h3,.closing h2{text-wrap:balance}
+.hero-copy,.intro-copy,.section-head>p:last-child,.card p,.phase p{ text-wrap:pretty}
+.card,.principle,.phase,.panel,.character-card,.map-card,.map-detail{transition:border-color .24s ease,box-shadow .24s ease,background-color .24s ease}
+.card:hover,.principle:hover,.phase:hover{border-color:#86eaff42;box-shadow:0 20px 52px #0004,0 0 30px #68dfff0b}
+.mood-button:hover,.motion-button:hover,.tabs button:hover{border-color:#8cefff70;color:#effcff;background-color:#8cefff0d}
+.map-nodes [data-node]:focus-visible{outline-offset:5px}
+#scroll-progress{transform-origin:left center;will-change:transform}
+@media(max-width:650px){
+ :root{scroll-padding-top:74px}
+ nav{padding-inline:12px}
+ .navlinks{max-width:calc(100vw - 105px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain;padding:8px 2px}
+ .navlinks::-webkit-scrollbar{display:none}
+ .navlinks a{flex:0 0 auto;padding:8px 7px}
+ .navlinks a:after{bottom:1px}
+ .nav-cta{padding:9px 11px;white-space:nowrap}
+ .hero{padding-top:54px}
+ .hero-art{overflow:visible}
+ .section{scroll-margin-top:74px}
+ .mood-controls{gap:7px}
+ .mood-button,.motion-button{min-height:42px}
+ .tabs button{min-height:44px}
+ .map-detail{margin-top:2px}
+ .closing{border-radius:23px}
+}
+@media(max-width:360px){
+ .brand>span{font-size:14px;letter-spacing:.1em}
+ .navlinks{max-width:calc(100vw - 96px)}
+ .navlinks a{font-size:10px;padding-inline:5px}
+ .hero h1{font-size:45px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
