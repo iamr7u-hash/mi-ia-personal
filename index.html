@@ -396,6 +396,34 @@ button:active,.button:active,.nav-cta:active{transform:translateY(1px) scale(.98
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* REM CHARACTER ART DIRECTION — cinematic framing for the original SVG */
+.hero-art{isolation:isolate;perspective:1000px}
+.hero-art:before{content:"";position:absolute;z-index:-1;inset:8% 7% 5%;border:1px solid #8beaff24;border-radius:48% 48% 34% 34%;background:radial-gradient(ellipse at 50% 42%,#5bd9f51c 0%,#5265b20b 42%,transparent 72%);box-shadow:inset 0 0 70px #6ceaff0a,0 0 90px #4ca9ed0b;pointer-events:none}
+.waifu-stage{position:relative;transform-style:preserve-3d;filter:drop-shadow(0 28px 42px #02061188)}
+.waifu-stage:before{content:"";position:absolute;z-index:-1;inset:13% 10% 8%;border-radius:50%;background:radial-gradient(ellipse,#70eaff20 0%,#6279d51a 35%,transparent 72%);filter:blur(22px);animation:remAuraBreath 7s ease-in-out infinite}
+.waifu-svg{overflow:visible;transform:translateZ(24px);filter:drop-shadow(0 12px 25px #07142655)}
+.waifu-hair-back,.waifu-front-hair{transform-box:fill-box;transform-origin:50% 18%;animation:remHairFloat 8s ease-in-out infinite}
+.waifu-front-hair{animation-delay:-2.5s}
+.waifu-stars .spark{transform-box:fill-box;transform-origin:center;animation:remSpark 4.5s ease-in-out infinite}
+.waifu-stars .spark-c{animation-delay:-2s}
+.art-tag{z-index:3;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #9ceeff2b;background:linear-gradient(145deg,#0c1a2cdd,#0b1120c9);box-shadow:0 12px 35px #0004}
+.art-tag strong{color:#b5f5ff;letter-spacing:.16em}
+.art-tag.left{left:1%;bottom:12%}.art-tag.right{right:0;top:13%}
+@keyframes remAuraBreath{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes remHairFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.35deg)}}
+@keyframes remSpark{0%,100%{opacity:.55;scale:.88}50%{opacity:1;scale:1.12}}
+@media(max-width:950px){.hero-art:before{inset:7% 5% 4%}.art-tag{font-size:9px}}
+@media(max-width:650px){
+ .hero-art{height:430px;margin:2px -10px 0}
+ .waifu-stage{height:430px;width:min(100%,390px);margin-inline:auto}
+ .waifu-svg{max-height:100%;width:100%}
+ .hero-art:before{inset:8% 8% 5%}
+ .art-tag{padding:9px 11px;font-size:8px;letter-spacing:.08em}
+ .art-tag.left{left:2%;bottom:7%}.art-tag.right{right:1%;top:7%}
+}
+@media(max-width:390px){.hero-art,.waifu-stage{height:390px}.art-tag.right{top:3%}.art-tag.left{bottom:5%}}
+@media(prefers-reduced-motion:reduce){.waifu-stage:before,.waifu-hair-back,.waifu-front-hair,.waifu-stars .spark{animation:none!important}}
 </style>
 </head>
 <body>
