@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070910">
+<meta name="theme-color" content="#080b15">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Rem — Mi IA Personal. Una inteligencia personal con identidad propia, orientada a conversación, memoria organizada e integración responsable con Android.">
 <meta property="og:type" content="website">
@@ -44,6 +44,58 @@ header{position:sticky;top:0;z-index:30;background:#070910e8;border-bottom:1px s
 
 .source-credit{max-width:1120px;margin:0 auto 12px;padding:0 22px;color:#71839f;font-size:10px;text-align:center}.source-credit a{color:#8edff5;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){.cards .card{will-change:auto;transition:border-color .2s,box-shadow .2s}.cards .card>*{transform:none}}
+
+/* REM VISUAL PASS 2026 — unified palette, surfaces and motion polish. */
+:root{--bg:#080b15;--panel:#0d1527;--panel2:#121f36;--text:#f3f7ff;--muted:#a2b0c8;--line:rgba(155,190,235,.16);--cyan:#76edff;--blue:#78a5ff;--violet:#ad96ff;--ease:cubic-bezier(.22,.72,.18,1)}
+html{scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 78% 2%,rgba(60,130,210,.17),transparent 34%),radial-gradient(ellipse at 8% 38%,rgba(113,79,190,.14),transparent 32%),radial-gradient(ellipse at 52% 100%,rgba(40,150,170,.07),transparent 42%),var(--bg)}
+::selection{background:rgba(118,237,255,.28);color:#fff}
+header{background:rgba(8,11,21,.88);border-bottom-color:rgba(139,181,230,.16);backdrop-filter:blur(22px) saturate(145%)}
+.brand svg{filter:drop-shadow(0 0 14px rgba(118,237,255,.36))}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:transform .28s var(--ease)}
+.navlinks a:hover:after,#navlinks a[aria-current="location"]:after{transform:scaleX(1)}
+#navlinks a[aria-current="location"]{color:#e3fbff;text-shadow:0 0 18px rgba(118,237,255,.36)}
+.button{border-color:rgba(155,190,235,.22);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))}
+.button.primary{background:linear-gradient(112deg,#377fdb 0%,#526ee0 52%,#795fd0 100%);border-color:rgba(160,205,255,.58);box-shadow:0 12px 34px rgba(58,107,210,.24),inset 0 1px rgba(255,255,255,.18)}
+.button.primary:hover{box-shadow:0 16px 42px rgba(65,126,224,.34),inset 0 1px rgba(255,255,255,.24)}
+.menu{background:linear-gradient(145deg,#15243b,#0d172a);border-color:rgba(118,237,255,.24)}
+.menu:hover{border-color:rgba(118,237,255,.65);background:#152944}
+.hero:after{animation:heroAtmosphere 12s ease-in-out infinite alternate}
+.gradient{background-size:190% 100%;animation:gradientFlow 9s ease-in-out infinite}
+.status{border-color:rgba(118,237,255,.3);background:rgba(118,237,255,.065)}
+.status i{animation:statusPulse 2.8s ease-in-out infinite}
+.aura{background:radial-gradient(circle,rgba(65,146,237,.22) 0,rgba(118,100,220,.16) 38%,transparent 72%)}
+.waifu-aura{background:radial-gradient(circle,rgba(77,218,236,.28) 0,rgba(83,109,205,.18) 44%,transparent 74%)}
+.waifu-stage:before{border-color:rgba(118,237,255,.25);box-shadow:inset 0 0 48px rgba(118,237,255,.08),0 0 60px rgba(118,237,255,.1)}
+.waifu-svg{filter:drop-shadow(0 12px 34px rgba(0,0,0,.3))}
+.ring{border-color:rgba(118,237,255,.34);box-shadow:0 0 52px rgba(79,155,255,.1),inset 0 0 32px rgba(118,237,255,.06)}
+.ring.r2{border-color:rgba(173,150,255,.31)}.ring.r3{border-color:rgba(120,165,255,.36)}
+.panel,.map-detail,.character-card,.phase{border-color:rgba(139,180,235,.18);background:linear-gradient(145deg,rgba(19,32,55,.96),rgba(10,16,31,.98))}
+.map-card{border-color:rgba(139,180,235,.2);background-color:#0b1426;background-image:linear-gradient(rgba(140,185,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,185,235,.055) 1px,transparent 1px)}
+.map-lines{stroke:rgba(118,165,255,.42)}.map-node circle{stroke:rgba(118,237,255,.84);fill:#122039}.map-node.active circle{fill:#22537b;stroke:#a0f5ff}
+.card{border-color:rgba(139,180,235,.17);background:linear-gradient(148deg,#14213a 0%,#0d1629 68%,#0a1120 100%)}
+.card-icon{border-color:rgba(118,237,255,.3);background:rgba(118,237,255,.075)}
+.card.is-tilting{border-color:rgba(118,237,255,.66);box-shadow:0 22px 52px rgba(0,0,0,.34),0 0 24px rgba(78,180,220,.08)}
+.phase{background:linear-gradient(145deg,#121f36,#0c1425)}
+.closing{border-color:rgba(118,237,255,.32);background:radial-gradient(ellipse at 50% 0,rgba(76,137,217,.24),transparent 66%),linear-gradient(145deg,#14213a,#0b1223)}
+.footer{border-top-color:rgba(139,180,235,.18)}
+.reveal{opacity:0;filter:blur(7px);transform:translate3d(0,24px,0) scale(.988);transition:opacity .78s var(--ease),transform .78s var(--ease),filter .78s var(--ease)}
+.reveal.show{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+.cards .card:nth-child(2),.roadmap .phase:nth-child(2){transition-delay:.08s}
+.cards .card:nth-child(3),.roadmap .phase:nth-child(3){transition-delay:.16s}
+.cards .card:nth-child(4){transition-delay:.24s}
+.tabs button,.mood-button{transition:color .22s,border-color .22s,background .22s,transform .22s,box-shadow .22s}
+.tabs button:hover,.mood-button:hover{border-color:rgba(118,237,255,.62);color:#effdff}
+.tabs button[aria-selected="true"],.mood-button[aria-pressed="true"]{box-shadow:0 0 22px rgba(118,237,255,.09)}
+.faq details{border-bottom-color:rgba(139,180,235,.17)}.faq summary:after{transition:transform .25s var(--ease)}.faq details[open] summary:after{transform:rotate(180deg)}
+.source-credit a{color:#8beeff}
+@keyframes gradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes heroAtmosphere{0%{opacity:.52}100%{opacity:1}}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 7px rgba(118,237,255,.55);opacity:.75}50%{box-shadow:0 0 16px rgba(118,237,255,.95);opacity:1}}
+@media(max-width:650px){header{backdrop-filter:blur(18px)}.navlinks{background:rgba(9,15,29,.97);backdrop-filter:blur(18px)}.gradient{animation:none;background-size:100% 100%}.reveal{filter:none;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.cards .card:nth-child(n),.roadmap .phase:nth-child(n){transition-delay:0s}.hero:after{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){.gradient,.status i,.hero:after{animation:none!important}.reveal{opacity:1;filter:none;transform:none;transition:none}.cards .card:nth-child(n),.roadmap .phase:nth-child(n){transition-delay:0s}}
+
 </style>
 </head>
 <body>
@@ -164,29 +216,31 @@ header{position:sticky;top:0;z-index:30;background:#070910e8;border-bottom:1px s
 <footer class="wrap footer"><div class="footer-brand"><span>◈</span> REM — MI IA PERSONAL</div><div class="foot-note">Proyecto independiente en desarrollo. Las funciones descritas representan objetivos y áreas de trabajo, no una garantía de disponibilidad.</div><div>© 2026 Rem</div><p class="source-credit">Efecto 3D adaptado de <a href="https://github.com/rafigoldo21-lgtm/ymd-free-effects" target="_blank" rel="noopener noreferrer">Your Motion Designer</a> · MIT License · Copyright (c) 2026 Your Motion Designer.</p>
 </footer>
 <script>
+const prefersQuiet=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=document.getElementById('menu');
 const links=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Cerrar':'Menú'});
 menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menú';menu.focus()}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menú';menu.focus()}});
-/* Pointer-reactive hero spotlight: CSS-only rendering, desktop only. */
+/* Pointer-reactive hero spotlight with eased motion, desktop only. */
 const heroSpot=document.querySelector('.hero');
 if(heroSpot&&!prefersQuiet&&window.matchMedia('(pointer:fine)').matches){
  let spotFrame=0,spotX=76,spotY=52,nextX=76,nextY=52;
+ function paintHeroSpot(){
+  spotFrame=0;
+  spotX+=(nextX-spotX)*.18;spotY+=(nextY-spotY)*.18;
+  heroSpot.style.setProperty('--spot-x',spotX.toFixed(1)+'%');
+  heroSpot.style.setProperty('--spot-y',spotY.toFixed(1)+'%');
+  if(Math.abs(nextX-spotX)+Math.abs(nextY-spotY)>.12)spotFrame=requestAnimationFrame(paintHeroSpot);
+ }
+ function queueHeroSpot(){if(!spotFrame)spotFrame=requestAnimationFrame(paintHeroSpot)}
  heroSpot.addEventListener('pointermove',event=>{
   const r=heroSpot.getBoundingClientRect();
   nextX=Math.max(0,Math.min(100,(event.clientX-r.left)/r.width*100));
   nextY=Math.max(0,Math.min(100,(event.clientY-r.top)/r.height*100));
-  if(!spotFrame)spotFrame=requestAnimationFrame(()=>{
-   spotFrame=0;spotX+=(nextX-spotX)*.72;spotY+=(nextY-spotY)*.72;
-   heroSpot.style.setProperty('--spot-x',spotX.toFixed(1)+'%');
-   heroSpot.style.setProperty('--spot-y',spotY.toFixed(1)+'%');
-  });
+  queueHeroSpot();
  });
- heroSpot.addEventListener('pointerleave',()=>{
-  heroSpot.style.setProperty('--spot-x','76%');
-  heroSpot.style.setProperty('--spot-y','52%');
- });
+ heroSpot.addEventListener('pointerleave',()=>{nextX=76;nextY=52;queueHeroSpot()});
 }
 
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menú'}));
@@ -214,7 +268,7 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 /* Rem atmosphere: low-cost particles, paused outside view and on hidden tabs. */
 const ambientCanvas=document.getElementById('hero-particles');
 const ambientHero=document.querySelector('.hero');
-const prefersQuiet=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 if(ambientCanvas&&ambientHero&&!prefersQuiet&&'requestAnimationFrame'in window){
  const ctx=ambientCanvas.getContext('2d');
  let dots=[],raf=0,lastFrame=0,active=false,canvasWidth=0,canvasHeight=0,dpr=1;
