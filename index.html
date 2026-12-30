@@ -119,6 +119,14 @@ header{background:rgba(8,11,21,.88);border-bottom-color:rgba(139,181,230,.16);ba
 html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.motion-button{display:none}}
 
+
+/* Smooth content transitions for the interactive project map and tabs. */
+.panel{transition:opacity .24s ease,transform .24s var(--ease),border-color .24s}
+.panel.is-changing{opacity:.42;transform:translateY(8px)}
+.map-detail{transition:opacity .24s ease,transform .24s var(--ease)}
+.map-detail.is-changing{opacity:.4;transform:translateY(7px)}
+@media(prefers-reduced-motion:reduce){.panel,.map-detail{transition:none}.panel.is-changing,.map-detail.is-changing{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -274,7 +282,19 @@ const features={
  android:{kicker:'04 — ANDROID',title:'Una experiencia que acompaña al dispositivo.',copy:'La integración busca conectar Rem con funciones de Android cuando sean necesarias y después de obtener los permisos correspondientes.',tiles:['Permisos explícitos','Acciones autorizadas','Integración gradual']}
 };
 const tabs=[...document.querySelectorAll('[data-tab]')],panel=document.getElementById('feature-panel');
-function selectTab(name){const f=features[name];if(!f)return;const b=tabs.find(t=>t.dataset.tab===name);panel.setAttribute('aria-labelledby',b.id);panel.querySelector('.panel-top span:last-child').textContent=f.kicker;panel.querySelector('h3').textContent=f.title;panel.querySelector('p').textContent=f.copy;panel.querySelector('.panel-tiles').innerHTML=f.tiles.map((v,i)=>'<div class="tile"><b>0'+(i+1)+'</b><span>'+v+'</span></div>').join('');tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1})}
+function selectTab(name){
+ const f=features[name];if(!f)return;
+ const b=tabs.find(t=>t.dataset.tab===name);if(!b)return;
+ const changed=panel.getAttribute('aria-labelledby')!==b.id;
+ if(changed)panel.classList.add('is-changing');
+ panel.setAttribute('aria-labelledby',b.id);
+ panel.querySelector('.panel-top span:last-child').textContent=f.kicker;
+ panel.querySelector('h3').textContent=f.title;
+ panel.querySelector('p').textContent=f.copy;
+ panel.querySelector('.panel-tiles').innerHTML=f.tiles.map((v,i)=>'<div class="tile"><b>0'+(i+1)+'</b><span>'+v+'</span></div>').join('');
+ tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1});
+ if(changed)requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.remove('is-changing')));
+}
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>selectTab(b.dataset.tab));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;tabs[n].focus();selectTab(tabs[n].dataset.tab)})});
 const nodes={
  user:{kicker:'NODO 01 / PERSONA',title:'La persona mantiene el control.',copy:'La interacción comienza con una petición o acción del usuario. Los accesos al dispositivo deben depender de permisos explícitos.'},
@@ -284,7 +304,16 @@ const nodes={
  memory:{kicker:'NODO 05 / MEMORIA',title:'Información con estructura.',copy:'La memoria busca conservar contexto y notas relevantes de forma organizada, protegiendo la continuidad del trabajo.'}
 };
 const mapNodes=[...document.querySelectorAll('[data-node]')];
-function selectNode(name){const n=nodes[name];if(!n)return;document.getElementById('node-kicker').textContent=n.kicker;document.getElementById('node-title').textContent=n.title;document.getElementById('node-copy').textContent=n.copy;mapNodes.forEach(el=>{const active=el.dataset.node===name;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))})}
+const mapDetail=document.querySelector('.map-detail');
+function selectNode(name){
+ const n=nodes[name];if(!n)return;
+ mapDetail.classList.add('is-changing');
+ document.getElementById('node-kicker').textContent=n.kicker;
+ document.getElementById('node-title').textContent=n.title;
+ document.getElementById('node-copy').textContent=n.copy;
+ mapNodes.forEach(el=>{const active=el.dataset.node===name;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>mapDetail.classList.remove('is-changing')));
+}
 mapNodes.forEach(el=>{el.addEventListener('click',()=>selectNode(el.dataset.node));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(el.dataset.node)}})});
 
 /* User-controlled motion switch: pauses CSS motion and the canvas loop. */
