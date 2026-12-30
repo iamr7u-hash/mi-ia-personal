@@ -779,7 +779,7 @@ header{
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
-<div class="topline" aria-hidden="true"><span id="scroll-progress"></span></div>
+<div class="topline" role="progressbar" aria-label="Progreso de lectura de la página" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 por ciento leído"><span id="scroll-progress"></span></div>
 <header><nav class="wrap" aria-label="Navegación principal">
 <a class="brand" href="#inicio" aria-label="Rem, inicio">
 <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 39V9h16c9 0 14 4 14 12 0 6-3 10-9 11l11 7H27L16 31v8H8Zm8-15h8c4 0 6-1 6-4s-2-4-6-4h-8v8Z" fill="url(#brandGradient)"/><path d="M5 42 42 6" stroke="#70eaff" stroke-width="1.4" opacity=".8"/><defs><linearGradient id="brandGradient" x1="7" y1="8" x2="39" y2="40"><stop stop-color="#bdf7ff"/><stop offset=".55" stop-color="#78a5ff"/><stop offset="1" stop-color="#ad96ff"/></linearGradient></defs></svg>
@@ -1100,6 +1100,8 @@ function paintScrollProgress(){
  const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
  const amount=maxScroll>0?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
  scrollProgress.style.transform='scaleX('+amount.toFixed(4)+')';
+ const progressBar=scrollProgress.parentElement;
+ if(progressBar){const percent=Math.round(amount*100);progressBar.setAttribute('aria-valuenow',String(percent));progressBar.setAttribute('aria-valuetext',percent+' por ciento leído');}
 }
 window.addEventListener('scroll',()=>{
  if(!progressFrame)progressFrame=requestAnimationFrame(paintScrollProgress);
