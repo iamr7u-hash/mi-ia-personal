@@ -128,6 +128,26 @@ html.motion-paused .waifu-stage,html.motion-paused .cards .card,html.motion-paus
 .map-detail.is-changing{opacity:.4;transform:translateY(7px)}
 @media(prefers-reduced-motion:reduce){.panel,.map-detail{transition:none}.panel.is-changing,.map-detail.is-changing{opacity:1;transform:none}}
 
+
+/* Character performance pass: subtle breathing, blink and hair sway. */
+.waifu-body{transform-box:fill-box;transform-origin:50% 50%;animation:remBreath 5.8s ease-in-out infinite}
+.waifu-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:remBlink 6.7s ease-in-out infinite}
+.waifu-hair-back{transform-box:fill-box;transform-origin:50% 15%;animation:remHairSway 8.5s ease-in-out infinite}
+.waifu-front-hair{transform-box:fill-box;transform-origin:50% 8%;animation:remHairSway 8.5s ease-in-out infinite reverse}
+@keyframes remBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(2.2px)}}
+@keyframes remBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes remHairSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.45deg)}}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+html{scroll-behavior:smooth}
+@media(max-width:650px){
+ .waifu-body{animation-duration:7s}
+ .waifu-hair-back,.waifu-front-hair{animation-duration:11s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .waifu-body,.waifu-eyes,.waifu-hair-back,.waifu-front-hair{animation:none!important}
+}
+
 </style>
 </head>
 <body>
