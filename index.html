@@ -736,6 +736,29 @@ header{
  .cards .card,.cards .card .card-icon,.tile{transition:none!important}
  .cards .card:hover,.tile:hover{transform:none}
 }
+
+/* Final navigation detail: a quiet, thumb-friendly return-to-top control. */
+.back-to-top{
+ position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(16px,3vw,28px);z-index:40;
+ width:48px;height:48px;display:grid;place-items:center;
+ border:1px solid rgba(85,224,193,.38);border-radius:15px;
+ color:#d9fff2;background:rgba(9,24,34,.88);
+ box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+ transition:opacity .22s ease,transform .22s ease,visibility .22s,border-color .22s,background .22s;
+}
+.back-to-top span{font-size:23px;line-height:1;font-weight:600;transform:translateY(-1px)}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{border-color:rgba(164,244,211,.8);background:rgba(18,54,61,.96)}
+.back-to-top:active{transform:translateY(1px)}
+@media(max-width:650px){
+ .back-to-top{width:46px;height:46px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .back-to-top{transition:opacity .01ms,visibility .01ms}
+ .back-to-top.is-visible{transform:none}
+}
 </style>
 </head>
 <body>
@@ -854,6 +877,9 @@ header{
 <section class="section" id="preguntas"><div class="wrap faq"><div class="section-head reveal"><p class="eyebrow">07 / PREGUNTAS</p><h2>Lo que conviene saber.</h2></div><details><summary>¿Rem ya está disponible para descargar?</summary><p>Esta página presenta el proyecto. No anuncia una APK pública ni incluye una descarga oficial.</p></details><details><summary>¿Rem funciona completamente sin internet?</summary><p>La prioridad local es una meta de arquitectura. La posibilidad de funcionar sin conexión dependerá de cada módulo y de su implementación final.</p></details><details><summary>¿Rem puede acceder a funciones del teléfono?</summary><p>Las integraciones previstas estarán sujetas a los permisos de Android, a las capacidades disponibles y a la autorización de la persona usuaria.</p></details><details><summary>¿Esta página muestra el estado final del proyecto?</summary><p>No. Es una presentación de la visión y dirección de Rem. El diseño y las funciones pueden evolucionar conforme avance el desarrollo.</p></details></div></section>
 <div class="wrap"><section class="closing reveal"><p class="eyebrow">REM — MI IA PERSONAL</p><h2>El futuro se construye <span class="gradient">paso a paso.</span></h2><p>Una identidad propia. Una visión clara. Tecnología creada con intención.</p><a class="button primary" href="#inicio">Volver al inicio ↑</a></section></div>
 </main>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Volver al inicio" title="Volver al inicio"><span aria-hidden="true">↑</span></button>
+
 <footer class="wrap footer"><div class="footer-brand"><span>◈</span> REM — MI IA PERSONAL</div><div class="foot-note">Proyecto independiente en desarrollo. Las funciones descritas representan objetivos y áreas de trabajo, no una garantía de disponibilidad.</div><div>© 2026 Rem</div><p class="source-credit">Efecto 3D adaptado de <a href="https://github.com/rafigoldo21-lgtm/ymd-free-effects" target="_blank" rel="noopener noreferrer">Your Motion Designer</a> · MIT License · Copyright (c) 2026 Your Motion Designer.</p>
 </footer>
 <script>
@@ -1213,6 +1239,27 @@ if('IntersectionObserver'in window&&sectionTargets.length){
  });
 })();
 
+
+/* Return-to-top control: visible only after the reader has moved down the page. */
+const backToTop=document.getElementById('back-to-top');
+let topButtonFrame=0;
+function updateBackToTop(){
+ topButtonFrame=0;
+ if(!backToTop)return;
+ backToTop.classList.toggle('is-visible',window.scrollY>560);
+}
+window.addEventListener('scroll',()=>{
+ if(!topButtonFrame)topButtonFrame=requestAnimationFrame(updateBackToTop);
+},{passive:true});
+if(backToTop){
+ backToTop.addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:prefersQuiet?'auto':'smooth'});
+  const home=document.getElementById('inicio');
+  if(home)home.setAttribute('tabindex','-1');
+  if(home)home.focus({preventScroll:true});
+ });
+}
+updateBackToTop();
 </script>
 </body>
 </html>
