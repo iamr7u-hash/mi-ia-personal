@@ -248,6 +248,70 @@ nav{height:82px}.brand{font-size:15px;letter-spacing:.16em}.brand svg{width:43px
 @media(hover:none){.phase:after{display:none}.phase.is-direction-active{transform:none}}
 @media(prefers-reduced-motion:reduce){.phase:after{transition:none!important}.phase{transform:none!important}}
 
+
+/* REM ART DIRECTION 2026.12 — editorial layout and mobile-first hierarchy */
+:root{--bg:#060914;--panel:#0b1425;--panel2:#101d33;--text:#f4f8ff;--muted:#aab8ce;--line:#a9d9ff20;--cyan:#79efff;--blue:#789eff;--violet:#b7a0ff}
+body{font-size:16px;line-height:1.72;background:radial-gradient(ellipse at 78% 12%,#1e5a8030,transparent 34%),radial-gradient(ellipse at 12% 58%,#4b2a7920,transparent 34%),#060914}
+.wrap{width:min(1160px,calc(100% - 64px))}
+h1,h2,h3{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em;font-style:normal}
+.hero{min-height:min(790px,calc(100svh - 76px));padding:88px 0 74px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(390px,.96fr);align-items:center;gap:34px;position:relative}
+.hero>.reveal:first-of-type{max-width:620px;z-index:2}
+.hero h1{font-size:clamp(58px,7.2vw,94px);line-height:.99;letter-spacing:-.065em;margin:22px 0 25px}
+.hero-copy{max-width:570px;font-size:clamp(16px,1.45vw,19px);line-height:1.8;color:#bdcbe0}
+.hero-art{min-height:590px;display:grid;place-items:center;position:relative;isolation:isolate}
+.waifu-stage{width:min(100%,480px);height:590px;filter:drop-shadow(0 26px 65px #050a19a8)}
+.waifu-svg{max-height:100%;width:100%}
+.hero-art:after{content:"REM / PERSONAL AI";position:absolute;right:2%;bottom:7%;font-size:10px;letter-spacing:.28em;color:#a5c8e5a6;border:1px solid #a5c8e52b;padding:10px 14px;border-radius:99px;background:#091326a8;backdrop-filter:blur(12px)}
+.hero .status{border:1px solid #79efff35;background:#79efff0b;padding:9px 14px;border-radius:99px;letter-spacing:.13em}
+.eyebrow{letter-spacing:.2em;font-size:10px;font-weight:750;color:#91dff2}
+.hero-actions{gap:13px;flex-wrap:wrap}
+.button{min-height:50px;padding:0 22px;border-radius:14px;font-weight:650}
+.button.primary{box-shadow:0 10px 36px #3d9edc30}
+.section{padding:108px 0}
+.section-head{max-width:760px;margin-bottom:42px}
+.section-head h2{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.055em;margin:10px 0 16px}
+.section-head>p:last-child{font-size:17px;line-height:1.75;color:var(--muted)}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{padding:26px 23px;min-height:260px;border-radius:22px;background:linear-gradient(145deg,#12213aeb,#0b1222ed);border:1px solid #9bc9f01c;box-shadow:0 16px 44px #0002}
+.card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#79efff1c,#9a86ff20);border:1px solid #9beaff30;font-size:22px;color:var(--cyan);margin-bottom:24px}
+.card h3{font-size:20px;line-height:1.2;margin:0 0 12px}
+.card p{font-size:14px;line-height:1.7;color:#aebdd2}
+.state{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#83dced}
+.phase{padding:28px;border-radius:22px;background:linear-gradient(145deg,#111d32,#0a1120);border:1px solid #a5c8e51c}
+.phase h3{font-size:25px}
+.panel,.map-card,.character-card,.map-detail{border-radius:24px}
+details{border-radius:16px;margin:10px 0;padding:18px 22px;background:#0d1729;border:1px solid #a5c8e51c}
+details summary{font-weight:650}
+details p{color:var(--muted);line-height:1.75}
+.closing{border-radius:28px;padding:64px 32px;background:radial-gradient(ellipse at 80% 0%,#5264aa35,transparent 45%),linear-gradient(135deg,#101f37,#0b1222);border:1px solid #a5c8e526}
+@media(max-width:950px){.hero{grid-template-columns:1fr  .82fr;gap:8px}.hero h1{font-size:clamp(54px,7vw,76px)}.waifu-stage{height:510px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 38px)}
+ .hero{min-height:unset;padding:68px 0 48px;grid-template-columns:1fr;gap:4px}
+ .hero>.reveal:first-of-type{max-width:none}
+ .hero h1{font-size:clamp(49px,13.5vw,68px);line-height:1.01;margin:18px 0}
+ .hero-copy{font-size:16px;line-height:1.75}
+ .hero-art{min-height:unset;height:440px;margin:0 -8px;transform:none}
+ .waifu-stage{height:440px;width:min(100%,370px)}
+ .hero-art:after{right:3%;bottom:4%;font-size:9px}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions .button{width:100%;justify-content:center}
+ .section{padding:76px 0}
+ .section-head{margin-bottom:28px}
+ .section-head h2{font-size:clamp(36px,10vw,48px);line-height:1.06}
+ .section-head>p:last-child{font-size:15px}
+ .cards{grid-template-columns:1fr;gap:12px}
+ .card{min-height:unset;padding:22px;border-radius:19px}
+ .card-icon{margin-bottom:17px}
+ .card h3{font-size:19px}
+ .card p{font-size:14px}
+ .principles,.roadmap{grid-template-columns:1fr}
+ .phase{padding:24px}
+ .closing{padding:42px 22px;margin-bottom:42px}
+ .strip{font-size:12px}
+}
+@media(max-width:390px){.hero-art{height:390px}.waifu-stage{height:390px}.hero h1{font-size:48px}.wrap{width:calc(100% - 32px)}}
+
 </style>
 </head>
 <body>
