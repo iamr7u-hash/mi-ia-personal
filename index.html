@@ -98,6 +98,20 @@ header{background:rgba(8,11,21,.88);border-bottom-color:rgba(139,181,230,.16);ba
 @media(max-width:650px){header{backdrop-filter:blur(18px)}.navlinks{background:rgba(9,15,29,.97);backdrop-filter:blur(18px)}.gradient{animation:none;background-size:100% 100%}.reveal{filter:none;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.reveal-enabled .reveal:not(.show){filter:none;transform:translateY(16px)}.cards .card:nth-child(n),.roadmap .phase:nth-child(n){transition-delay:0s}.hero:after{animation-duration:16s}}
 @media(prefers-reduced-motion:reduce){.gradient,.status i,.hero:after,.waifu-aura{animation:none!important}.reveal,.reveal-enabled .reveal:not(.show),.reveal-enabled .reveal.show{opacity:1;filter:none;transform:none;transition:none}.cards .card:nth-child(n),.roadmap .phase:nth-child(n){transition-delay:0s}}
 
+
+/* Small interaction details: mobile navigation, character labels and keyboard focus. */
+.art-tag.left{animation:tagBob 6.8s ease-in-out infinite}
+.art-tag.right{animation:tagBob 7.6s ease-in-out infinite reverse;animation-delay:-2.1s}
+.map-node:focus-visible circle{stroke:#c0f8ff;stroke-width:3.5;filter:drop-shadow(0 0 7px rgba(118,237,255,.5))}
+.tabs button:focus-visible,.mood-button:focus-visible,.faq summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@keyframes tagBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:650px){
+ .navlinks{display:flex;visibility:hidden;opacity:0;transform:translateY(-9px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+ .navlinks.open{display:flex;visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto}
+ .art-tag.left{animation-duration:9s}.art-tag.right{animation-duration:10s}
+}
+@media(prefers-reduced-motion:reduce){.art-tag.left,.art-tag.right{animation:none!important}}
+
 </style>
 </head>
 <body>
